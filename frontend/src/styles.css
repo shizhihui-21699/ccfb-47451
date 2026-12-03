@@ -1,0 +1,159 @@
+:root {
+  --qcert-primary: #1f6f43;
+  --qcert-primary-dark: #16502f;
+  --qcert-bg: #f4f6f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--qcert-bg);
+  color: #1f2d28;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--qcert-primary);
+  --el-button-border-color: var(--qcert-primary);
+  --el-button-hover-bg-color: #2a8a55;
+  --el-button-hover-border-color: #2a8a55;
+  --el-button-active-bg-color: var(--qcert-primary-dark);
+  --el-button-active-border-color: var(--qcert-primary-dark);
+}
+
+.el-menu {
+  border-right: none !important;
+}
+
+.page-container {
+  padding: 16px;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: #16352a;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+.muted {
+  color: #8a978f;
+  font-size: 12px;
+}
+
+.rule-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rule-item .rule-name {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rule-BLOCK {
+  background: #fef0f0;
+  color: #b42318;
+  border: 1px solid #fde2e2;
+}
+
+.rule-WARN {
+  background: #fdf6ec;
+  color: #b26a00;
+  border: 1px solid #faecd8;
+}
+
+.rule-PASS {
+  background: #edf7f0;
+  color: #1f6f43;
+  border: 1px solid #d8ecdf;
+}
+
+.rule-INFO {
+  background: #f0f5ff;
+  color: #2b4a8f;
+  border: 1px solid #dce7ff;
+}
+
+.cert-paper {
+  background: #fffdf7;
+  border: 2px solid #c0392b;
+  border-radius: 6px;
+  padding: 28px 32px;
+  color: #222;
+}
+
+.cert-paper .cert-head {
+  text-align: center;
+  border-bottom: 3px double #c0392b;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.cert-paper .cert-title {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: #c0392b;
+}
+
+.cert-paper .cert-subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #555;
+  letter-spacing: 2px;
+}
+
+.cert-paper .cert-no {
+  font-size: 16px;
+  font-weight: 700;
+  color: #c0392b;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .cert-paper,
+  .cert-paper * {
+    visibility: visible;
+  }
+  .cert-paper {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

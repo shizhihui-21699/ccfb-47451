@@ -16,3 +16,20 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# Java / Maven
+target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+
+# 本地 H2 文件数据库（首次运行自动生成并初始化演示数据）
+data/
+*.mv.db
+*.trace.db
+
+# 前端
+frontend/dist/
+
+# 日志与系统文件
+*.log
+.DS_Store

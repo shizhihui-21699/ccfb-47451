@@ -1,0 +1,43 @@
+server:
+  port: 8088
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: qcert
+  datasource:
+    url: jdbc:h2:file:./data/qcert;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  jackson:
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+qcert:
+  # 规则简化参数（依据《动物检疫管理办法》及配套检疫规程简化，可按本地要求调整）
+  rules:
+    # 种用/乳用动物实验室检测报告有效期（天）
+    test-valid-days: 90
+    # 跨省调入到达后落地报告时限（小时）
+    arrival-report-hours: 24
+    # 跨省引进种用/乳用动物隔离观察期（天）
+    observation-days-breeding-dairy: 45
+    # 跨省引进继续饲养动物隔离观察期（天）
+    observation-days-feeding: 14
+    # 证明临期预警天数
+    cert-expiring-soon-days: 3
+
+logging:
+  level:
+    org.ahsi.qcert: INFO
