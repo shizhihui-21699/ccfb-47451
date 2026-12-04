@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aqcs-backend
+  datasource:
+    # 零安装启动：H2 文件库（MySQL 兼容模式），生产切换 --spring.profiles.active=mysql
+    url: jdbc:h2:file:./data/aqcs;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+aqcs:
+  jwt:
+    # 生产环境必须通过环境变量覆盖
+    secret: ${AQCS_JWT_SECRET:dev-only-hmac-secret-key-please-change-in-prod-0123456789abcdef}
+    expire-hours: 12
